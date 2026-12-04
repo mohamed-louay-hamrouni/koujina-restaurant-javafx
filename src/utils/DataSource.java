@@ -15,9 +15,14 @@ public class DataSource {
 
     private Connection cnx;
     private static DataSource instance;
-    private final String USER = "root";
-    private final String PWD = "";
-    private final String URL = "jdbc:mysql://localhost:3306/tunichef";
+    private final String USER = env("DB_USER", "root");
+    private final String PWD = env("DB_PASSWORD", "");
+    private final String URL = env("DB_URL", "jdbc:mysql://localhost:3306/tunichef");
+
+    private static String env(String key, String fallback) {
+        String value = System.getenv(key);
+        return value != null ? value : fallback;
+    }
 
     private DataSource() {
         try {

@@ -47,7 +47,7 @@ String time;
     @FXML
     void suivantButton(ActionEvent event) {
         Mailer mailer=new Mailer();
-        Mailer.send("validation.message@gmail.com","vejkhqcpenyubtev",txtPrenom.getText(),"nouveau Reservation ","vous avez un nouveau reservation pour le restaurant koujina \n la date de votre rendez vous est "+ localDate+" a " +time+" heure " );
+        Mailer.send(System.getenv("MAIL_USER"),System.getenv("MAIL_APP_PASSWORD"),txtPrenom.getText(),"nouveau Reservation ","vous avez un nouveau reservation pour le restaurant koujina \n la date de votre rendez vous est "+ localDate+" a " +time+" heure " );
 
     }
     public void setVariable(LocalDate localDate,String time) {
